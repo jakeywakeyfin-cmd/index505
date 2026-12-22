@@ -346,8 +346,15 @@ body {
     }
     </style>
 <style>html{background:#000}</style>
+<style>
+/* [BOOK1-FIX: black top and bottom bars, same as Year Two] */
+#barT,#barB{position:fixed;left:0;right:0;background:#000;z-index:100;pointer-events:none}
+#barT{top:0;height:max(env(safe-area-inset-top,0px),20px)}
+#barB{bottom:0;height:max(env(safe-area-inset-bottom,0px),24px)}
+</style>
 </head>
 <body>
+<div id="barT"></div><div id="barB"></div>
 
 <div id="music-control" style="position: fixed; top: 20px; right: 20px; z-index: 1000; cursor: pointer; background: rgba(74, 20, 140, 0.8); padding: 10px; border-radius: 50%; border: 1px solid #9b59b6; box-shadow: 0 0 10px rgba(155, 89, 182, 0.5);">
     <span id="music-icon" style="font-size: 24px;">🎵</span>
