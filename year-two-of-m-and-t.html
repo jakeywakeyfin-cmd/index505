@@ -72,14 +72,14 @@ h2{font-size:clamp(3rem,16vw,5rem)}
 .goal.done .h{fill:var(--fg);transform:scale(1.12)}
 .goal.done span{opacity:.6;text-decoration:line-through}
 /* sun arc nav */
-#dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 20px calc(18px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:6px;text-shadow:var(--shadow)}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 20px max(calc(18px + env(safe-area-inset-bottom,0px)),32px);display:flex;align-items:flex-end;gap:6px;text-shadow:var(--shadow)}
 #dock button{background:none;border:0;color:var(--fg);font-size:1.6rem;padding:8px;cursor:pointer;opacity:.8;font-family:inherit;line-height:1}
 #arc{flex:1;position:relative;height:64px;cursor:pointer;touch-action:none}
 #arc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #arc path{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1.2;stroke-dasharray:2 5;stroke-linecap:round}
 #orbit{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;box-shadow:0 0 22px 6px rgba(255,255,255,.7);}
 #label{position:absolute;left:0;right:0;bottom:-2px;text-align:center;font-family:'Caveat',cursive;font-size:1.25rem;color:var(--soft)}
-.top{position:fixed;top:calc(16px + env(safe-area-inset-top));z-index:20;font-family:'Caveat',cursive;font-size:1.4rem;color:var(--fg);opacity:.85;cursor:pointer;padding:6px;text-shadow:var(--shadow)}
+.top{position:fixed;top:calc(max(env(safe-area-inset-top,0px),24px) + 8px);z-index:20;font-family:'Caveat',cursive;font-size:1.4rem;color:var(--fg);opacity:.85;cursor:pointer;padding:6px;text-shadow:var(--shadow)}
 #mscrim{position:fixed;inset:0;z-index:40;background:rgba(40,10,30,.35);opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
 #msheet{position:fixed;left:0;right:0;bottom:0;z-index:41;padding:26px 28px calc(30px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:rgba(255,248,242,.96);color:#5a2438;text-shadow:none;transform:translateY(105%);transition:transform .8s var(--ease);box-shadow:0 -20px 60px rgba(60,10,30,.3)}
 body.mopen #msheet{transform:none}body.mopen #mscrim{opacity:1;pointer-events:auto}
@@ -101,7 +101,7 @@ body.iopen .it{opacity:1;transform:none;transition-delay:calc(var(--i)*.07s + .2
 #install{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:30;padding:14px 18px;border-radius:18px;background:rgba(255,248,242,.96);color:#5a2438;font-family:'Caveat',cursive;font-size:1.35rem;line-height:1.15;display:flex;gap:12px;align-items:center;justify-content:space-between;text-shadow:none;box-shadow:0 12px 40px rgba(60,10,30,.3);transform:translateY(160%);transition:transform .9s var(--ease);cursor:pointer}
 #install.show{transform:none}#install b{font-weight:400;opacity:.5;padding:4px 6px}
 #barT,#barB{position:fixed;left:0;right:0;background:#000;z-index:100;pointer-events:none}
-#barT{top:0;height:env(safe-area-inset-top)}#barB{bottom:0;height:env(safe-area-inset-bottom)}
+#barT{top:0;height:max(env(safe-area-inset-top,0px),24px)}#barB{bottom:0;height:max(env(safe-area-inset-bottom,0px),24px)}
 #veil{position:fixed;inset:0;z-index:60;background:#f6c9b0;opacity:1;transition:opacity 1.8s var(--ease);pointer-events:none}
 #veil.out{opacity:0}#veil.in{opacity:1;transition-duration:.6s}
 #stars{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0}
@@ -115,7 +115,7 @@ body.iopen .it{opacity:1;transform:none;transition-delay:calc(var(--i)*.07s + .2
 <div class="top" style="left:14px" id="back">← book one</div>
 <div class="top" style="left:50%;transform:translateX(-50%)" id="idxbtn">index</div>
 <div class="top" style="right:14px" id="snd">♪ music</div>
-<div class="top" id="modebtn" style="right:14px;top:calc(52px + env(safe-area-inset-top))" aria-label="Day or night">☾</div>
+<div class="top" id="modebtn" style="right:14px;top:calc(52px + max(env(safe-area-inset-top,0px),24px))" aria-label="Day or night">☾</div>
 
 <audio id="bgm" loop preload="none"></audio>
 <div id="mscrim"></div>
