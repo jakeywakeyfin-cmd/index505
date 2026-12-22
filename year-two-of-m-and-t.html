@@ -15,11 +15,11 @@
 })();
 </script>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ff8c96">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="M & T">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -100,6 +100,8 @@ body.iopen .it{opacity:1;transform:none;transition-delay:calc(var(--i)*.07s + .2
 #dim{position:fixed;inset:0;z-index:7;background:#0a0620;opacity:0;pointer-events:none}
 #install{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:30;padding:14px 18px;border-radius:18px;background:rgba(255,248,242,.96);color:#5a2438;font-family:'Caveat',cursive;font-size:1.35rem;line-height:1.15;display:flex;gap:12px;align-items:center;justify-content:space-between;text-shadow:none;box-shadow:0 12px 40px rgba(60,10,30,.3);transform:translateY(160%);transition:transform .9s var(--ease);cursor:pointer}
 #install.show{transform:none}#install b{font-weight:400;opacity:.5;padding:4px 6px}
+#barT,#barB{position:fixed;left:0;right:0;background:#000;z-index:100;pointer-events:none}
+#barT{top:0;height:env(safe-area-inset-top)}#barB{bottom:0;height:env(safe-area-inset-bottom)}
 #veil{position:fixed;inset:0;z-index:60;background:#f6c9b0;opacity:1;transition:opacity 1.8s var(--ease);pointer-events:none}
 #veil.out{opacity:0}#veil.in{opacity:1;transition-duration:.6s}
 #stars{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0}
@@ -108,6 +110,7 @@ body.iopen .it{opacity:1;transform:none;transition-delay:calc(var(--i)*.07s + .2
 </head>
 <body>
 <div id="veil"></div>
+<div id="barT"></div><div id="barB"></div>
 <div id="sky"></div><div id="sunglow"></div><canvas id="stars"></canvas><div id="grain"></div><div id="dim"></div>
 <div class="top" style="left:14px" id="back">← book one</div>
 <div class="top" style="left:50%;transform:translateX(-50%)" id="idxbtn">index</div>
@@ -178,9 +181,9 @@ body.iopen .it{opacity:1;transform:none;transition-delay:calc(var(--i)*.07s + .2
 
   var track=$('track');
   MONTHS.forEach(function(m,i){
-    var unlock=new Date(2026,11+i,25),open=PREVIEW||new Date()>=unlock;
+    var open=true;
     var s=document.createElement('div');s.className='scene'+(open?'':' locked');s.dataset.name=m[1];
-    s.innerHTML='<div class="big">'+m[0]+'</div>'+(m[2]?'<div class="when fade" style="--d:0">'+m[2]+'</div>':'')+'<h2 class="fade" style="--d:1">'+m[1]+'</h2><p class="lede fade" style="--d:2"></p>'+(open?'':'<div class="lock fade" style="--d:3">opens '+unlock.toLocaleDateString('en-GB',{day:'numeric',month:'long'})+' '+HEART+'</div>');
+    s.innerHTML='<div class="big">'+m[0]+'</div>'+(m[2]?'<div class="when fade" style="--d:0">'+m[2]+'</div>':'')+'<h2 class="fade" style="--d:1">'+m[1]+'</h2><p class="lede fade" style="--d:2"></p>';
     s.querySelector('.lede').textContent=m[3];
     track.appendChild(s);
   });
@@ -188,7 +191,7 @@ body.iopen .it{opacity:1;transform:none;transition-delay:calc(var(--i)*.07s + .2
 
   var ilist=$('ilist');
   scenes.forEach(function(s,i){var mo=MONTHS[i-1],locked=s.classList.contains('locked'),b=document.createElement('button');b.className='it';b.style.setProperty('--i',i);
-    b.innerHTML='<small>'+(i===0?'♡':mo[0])+'</small><span></span><em>'+(locked?'🔒':(i===0?'start':(mo[2]||'')))+'</em>';
+    b.innerHTML='<small>'+(i===0?'♡':mo[0])+'</small><span></span><em>'+(i===0?'start':(mo[2]||''))+'</em>';
     b.querySelector('span').textContent=i===0?'Year Two':mo[1];
     b.onclick=function(){document.body.classList.remove('iopen');go(i)};ilist.appendChild(b)});
   function p2(n){return n<10?'0'+n:''+n}
